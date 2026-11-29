@@ -171,5 +171,5 @@ variable_player:
     score: 1000 * current_player.bonus_multiplier
     base_bonus: 1_000
 
-coil_player:
-  shot_magnet_hit: c_magnet
+# coil_player:
+#   shot_magnet_hit: c_magnet

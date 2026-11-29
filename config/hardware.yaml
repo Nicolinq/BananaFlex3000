@@ -11,15 +11,17 @@ coils:
         label: "FLIPPER GAUCHE"
         number: 0-0-13
         #allow_enable: true
-        default_hold_power: 0.08
-        default_pulse_power: 1.0
+        #default_hold_power: 0.08
+        max_hold_power: 0.08
+        default_pulse_power: 0.7
         default_pulse_ms: 35
     c_flipper_right_main:
         label: "FLIPPER DROIT"
         number: 0-0-14
         #allow_enable: true
-        default_hold_power: 0.08
-        default_pulse_power: 1.0
+        #default_hold_power: 0.08
+        max_hold_power: 0.08
+        default_pulse_power: 0.7
         default_pulse_ms: 35
     c_bumper:
         label: "BUMPER"
@@ -32,8 +34,9 @@ coils:
     c_top_left_gate:
         label: "PORTE HAUT GAUCHE"
         number: 0-0-5
-        default_pulse_ms: 25
-        default_hold_power: 0.2   # keep this low 
+        #default_pulse_ms: 50
+        max_hold_power: 0.5
+        #default_hold_power: 0.2   # keep this low 
     # c_top_right_gate:
     #     label: "PORTE HAUT DROITE"
     #     number: 0-0-6
@@ -42,13 +45,15 @@ coils:
     c_lock_divertor:
         label: "DEVIATEUR LOCK"
         number: 0-0-6
-        default_pulse_ms: 25
-        default_hold_power: 0.2   # keep this low 
+        max_hold_power: 0.5
+        #default_pulse_ms: 25
+        #default_hold_power: 0.2   # keep this low 
     c_lock_release:
         label: "LIBERATION LOCK"
         number: 0-0-15
-        default_pulse_ms: 25
-        default_hold_power: 0.2   # keep this low 
+        max_hold_power: 0.5
+        default_pulse_ms: 200
+        #default_hold_power: 0.3   # keep this low 
     # c_knocker:
     #     label: "KNOCKER"
     #     number: 0-0-8
@@ -56,15 +61,19 @@ coils:
     #     default_hold_power: 0.2   # keep this low 
     c_magnet:
         label: "MAGNET"
-        number: 0-0-12
-        default_pulse_ms: 22
-        default_pulse_power: 0.55
-        default_hold_power: 0.075
+        number: 0-0-11
+        default_pulse_ms: 20
+        default_pulse_power: 1.0
+        default_hold_power: 0.02
+        allow_enable: true
+        platform_settings:
+          recycle_factor: 1
     c_left_diverter:
         label: "DEVIATEUR HYPERLOOP"
         number: 0-0-1
-        default_pulse_ms: 25
-        default_hold_power: 0.2   # keep this low 
+        max_hold_power: 0.5
+        #default_pulse_ms: 25
+        #default_hold_power: 0.2   # keep this low 
 
 servos:
   servo_top_right_gate:
@@ -74,8 +83,8 @@ servos:
       0.5: diverter_top_right_gate_diverter_deactivating
       1.0: diverter_top_right_gate_diverter_activating
     reset_position: 0.5
-    reset_events: reset_servo_top_right_gate
-    number: 1
+    reset_events: machine_reset_phase_3, ball_starting
+    number: 0  #prise 0 sur pololu maest
 
 switches:
     #Cabinet Switches
@@ -124,9 +133,9 @@ switches:
    s_upper_right_lane:
       number: 1-0-42  
    s_left_orbit:
-      number: 1-0-40  
+      number: 0-0-2  
    s_right_orbit:
-      number: 1-0-43  
+      number: 0-0-1  
    s_bank3_1:
       number: 1-0-48  
    s_bank3_2:
@@ -150,10 +159,10 @@ switches:
 
 
     #Playfield Switches (Direct)
-   s_flipper_left_EOS:
-      number: 0-0-1
-   s_flipper_right_EOS:
-      number: 0-0-2
+#    s_flipper_left_EOS:
+#       number: 0-0-1
+#    s_flipper_right_EOS:
+#       number: 0-0-2
    s_ball_trough_1:
       number: 0-0-8    
    s_ball_trough_2:
@@ -182,13 +191,13 @@ flippers:
   left_flipper:
         main_coil: c_flipper_left_main
         activation_switch: s_flipper_left_button
-        eos_switch : s_flipper_left_EOS
+        #eos_switch : s_flipper_left_EOS
         enable_events: ball_started, enableAutofire
         disable_events: ball_will_end, disableAutofire, shutdown
   right_flipper:
         main_coil: c_flipper_right_main
         activation_switch: s_flipper_right_button
-        eos_switch : s_flipper_right_EOS
+        #eos_switch : s_flipper_right_EOS
         enable_events: ball_started, enableAutofire
         disable_events: ball_will_end, disableAutofire, shutdown
 
@@ -196,6 +205,11 @@ autofire_coils:
     pop_bumper:
         coil: c_bumper
         switch: s_bumper
+        enable_events: ball_started, enableAutofire
+        disable_events: ball_will_end, disableAutofire, shutdown
+    hyperloop_magnet:
+        coil: c_magnet
+        switch: s_magnet
         enable_events: ball_started, enableAutofire
         disable_events: ball_will_end, disableAutofire, shutdown
 
@@ -231,23 +245,6 @@ diverters:
     enable_events: ball_started, enable_left_diverter
     disable_events: ball_ended, disable_left_diverter
     targets_when_active: playfield
-
-# digital_outputs:
-#   c_motorized_drop_target_bank_run:
-#     number: 1-0-11
-#     type: driver
-#     label: "MUR 3 CIBLES"
-    
-# motors:
-#   motorized_drop_target_bank:
-#     motor_left_output: c_motorized_drop_target_bank_run
-#     position_switches: !!omap
-#       - up: s_motorized_drop_target_bank_position_up
-#       - down: s_motorized_drop_target_bank_position_down
-#     reset_position: down
-#     go_to_position:
-#       move_bank_up: up
-#       move_bank_down: down
 
 lights:
     l_belt_b_1:
@@ -550,6 +547,12 @@ lights:
         subtype: led
         tags: banana_belt
         label: "l_belt_b_50"
+    l_belt_b_51:
+        previous: l_belt_b_50 #number: 0-0-49
+        type: grb
+        subtype: led
+        tags: banana_belt
+        label: "l_belt_b_51"
 
 #Inserts on second neopixels
     l_bumper:

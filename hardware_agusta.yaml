@@ -1,0 +1,362 @@
+#config_version=6
+
+#-----------------------------
+# COILS: 
+#-----------------------------
+
+coils:
+  c_outhole:
+    number: 0-0-7
+    default_pulse_ms: 20
+    default_pulse_power: 1.0   
+    default_hold_power: 0.075
+
+  c_flipper_left:            #COIL à un seul enroulement
+    number: 0-0-13
+    allow_enable: true
+    default_pulse_ms: 50         # initial=60 duree pulse 
+    default_pulse_power: 0.9     # puissance bobine batteur 0.8
+    default_hold_power: 0.25    # puissance de maintien (valeur 0 à 1) 
+ 
+  c_flipper_right:           #COIL à un seul enroulement
+    number: 0-0-14
+    allow_enable: true
+    default_pulse_ms: 50
+    default_pulse_power: 0.8    
+    default_hold_power: 0.125    
+
+ 
+  c_magnet1:
+    number: 0-0-12
+    default_pulse_ms: 20   
+    default_pulse_power: 1.0 
+
+    default_hold_power: 0.02
+    #default_recycle: true
+        
+
+  c_outhole_test:       #coil AE-26-800  EJECT NP
+    number: 0-0-8
+    default_pulse_ms: 50   
+    default_pulse_power: 1.0 
+
+    #default_hold_power: 0.075
+    #default_recycle: true
+
+
+  c_bumper:            #coil AE-26-1200  BUMPER
+    number: 0-0-4
+    default_pulse_ms: 50   
+    default_pulse_power: 1.0 
+
+    #default_hold_power: 0.075
+    #default_recycle: true
+
+
+  c_top_left_gate:  
+    number: 0-0-5
+    default_pulse_ms: 60   
+    default_pulse_power: 1.0 
+    max_hold_power: 1.0
+
+    #default_hold_power: 0.075
+    #default_recycle: true
+
+
+
+  c_loop_diverter:     #DIVERTER HYPERLOOP / INLANE LEFT (COIL AE-26-1200)
+    number: 0-0-1
+    default_pulse_ms: 80   
+    default_pulse_power: 1.0 
+    max_hold_power: 0.4
+
+    #default_hold_power: 0.1
+    #default_recycle: true
+
+
+  c_lock_diverter:    #DIVERTER VERS LOCK (COIL AE-26-1200)
+    number: 0-0-6
+    default_pulse_ms: 80   
+    default_pulse_power: 1.0 
+    max_hold_power: 0.4
+
+    #default_hold_power: 0.1
+    #default_recycle: true
+
+
+  c_lock:            # POST ESCAMOTABLE LOCK (COIL AE-26-1200)
+    number: 0-0-15
+    default_pulse_ms: 60   
+    default_pulse_power: 1.0 
+    max_hold_power: 0.4
+
+    #default_hold_power: 0.1
+    #default_recycle: true
+
+
+
+#-----------------------------
+# SWITCHS: 
+#-----------------------------
+
+switches:
+
+  #--- CABINET SWITCHS ----------
+
+  s_left_flipper:
+    number: 0-0-17
+    tags: left_flipper
+
+  s_right_flipper:
+    number: 0-0-18
+    tags: right_flipper
+
+  s_start_button:
+    number: 1-0-84
+    tags: start
+    ignore_window_ms: 500ms 
+
+  s_launch_button:
+    number: 1-0-85
+    tags: start
+    ignore_window_ms: 500ms 
+
+
+  #---- SW MATRIX ---
+  #s_E7: #START
+  #  number: 1-0-84
+
+  #s_F7:  #LAUNCH
+  #  number: 1-0-85
+
+  s_G7:
+    number: 1-0-86
+
+  s_H7:
+    number: 1-0-87
+
+
+  #s_E8:    #utilisé par le bouton s_outhole
+  #  number: 1-0-92
+
+  s_F8:
+    number: 1-0-93
+
+  s_G8:
+    number: 1-0-94
+
+  s_H8:               #s_H8
+    number: 1-0-95
+
+
+  #---- PLAYFIELD -------------------
+
+  s_balltrough1:
+    number: 0-0-8
+
+  s_balltrough2:
+    number: 0-0-9
+
+  s_balltrough3:
+    number: 0-0-10
+
+
+  s_outhole:          #E8 bouton provisoire pour simuler bille dans outhole
+    number: 1-0-92
+
+  s_spinner:          #OPTO SPINNER
+    number: 0-0-19
+
+
+  s_magnet_1:
+    number: 0-0-24
+
+  s_lock_1:
+    number: 0-0-25
+
+  s_lock_2:
+    number: 0-0-26
+
+  s_lock_3:
+    number: 0-0-27
+
+  s_bumper:
+    number: 0-0-16  #switch direct
+
+  s_ramp_begin:     #OPTO debut de rampe
+    number: 0-0-3  
+
+
+  #LANES DU HAUT
+
+  s_upper_left_lane:
+    number: 1-0-41  
+
+  s_upper_right_lane:
+    number: 1-0-42  
+
+  s_right_inlane:
+    number: 1-0-64
+
+
+ 
+  #---BANK 4 TARGET---
+  s_target1:
+    number: 1-0-32
+
+  s_target2:
+    number: 1-0-33
+
+  s_target3:
+    number: 1-0-34
+
+  s_target4:
+    number: 1-0-35
+
+
+  #---BANK 3 WALL + 1 TARGET---
+  s_target5:
+    number: 1-0-48
+  s_target6:
+    number: 1-0-49
+  s_target7:
+    number: 1-0-50
+
+  s_target8:
+    number: 1-0-51
+
+
+
+
+
+#-----------------------------------
+# FLIPPERS:
+#-----------------------------------
+      
+flippers:
+  left_flipper:
+    main_coil: c_flipper_left
+    activation_switch: s_left_flipper
+    enable_events: ball_started, enableAutofire
+    disable_events: ball_will_end, disableAutofire, shutdown
+
+
+  right_flipper:
+    main_coil: c_flipper_right
+    activation_switch: s_right_flipper
+    enable_events: ball_started, enableAutofire
+    disable_events: ball_will_end, disableAutofire, shutdown
+
+
+#-----------------------------------------
+# AUTOFIRE_COILS:
+#-----------------------------------------
+
+autofire_coils:
+
+  my_bumper:
+    coil: c_bumper
+    switch: s_bumper
+    enable_events: ball_starting
+    disable_events: ball_will_end
+
+
+
+#-------------------------------
+# SERVOS:
+# si cobrapin: number=#0-0-11    #1-0-X pose probleme: "pas de servo disponible à cette adresse"
+# si pololu: number= 0, 1, 2, etc...
+#-------------------------------
+
+servos:
+  servo1:
+    number: 0        #prise 0 sur pololu maest
+    servo_min: 0.1
+    servo_max: 1.0
+    reset_position: 0.5
+    positions:
+      0.0: ev_servo1_mini 
+      0.5: ev_servo1_neutre
+      1.0: ev_servo1_maxi     
+    reset_events: machine_reset_phase_3, ball_starting
+
+
+  servo2:
+    number: 1     #prise 1 sur pololu maestro ou 1-0-X sur cobrapin 
+    servo_min: 0.0
+    servo_max: 1.0
+    reset_position: 0.5
+    positions:
+      0.0: ev_servo2_mini 
+      0.5: ev_servo2_neutre
+      1.0: ev_servo2_maxi
+    reset_events: machine_reset_phase_3, ball_starting
+
+  servo3:
+    number: 2     #prise 1 sur pololu maestro ou 1-0-X sur cobrapin 
+    servo_min: 0.0
+    servo_max: 1.0
+    reset_position: 0.5
+    positions:
+      0.0: ev_servo3_mini 
+      0.5: ev_servo3_neutre
+      1.0: ev_servo3_maxi
+    reset_events: machine_reset_phase_3, ball_starting
+
+  servo4:
+    number: 3     #prise 1 sur pololu maestro ou 1-0-X sur cobrapin 
+    servo_min: 0.0
+    servo_max: 1.0
+    reset_position: 0.5
+    positions:
+      0.0: ev_servo4_mini 
+      0.5: ev_servo4_neutre
+      1.0: ev_servo4_maxi
+    reset_events: machine_reset_phase_3, ball_starting
+
+
+
+# keyboard:
+#    1:
+#      event: led_off
+#    2:
+#      event: led_code
+#    3:
+#      event: led_name
+#    4:
+#      event: group_light
+#    5:
+#      event: led_fade
+     
+
+
+ball_devices:
+  bd_trough:
+    ball_switches: s_outhole
+    eject_coil: c_outhole
+    tags: trough, home, drain, home
+    eject_coil_jam_pulse: 15ms
+    debug: true
+
+            
+playfields:
+  playfield:
+    tags: default
+    default_source_device: bd_trough
+    enable_ball_search: false
+    ball_search_timeout: 45s
+    ball_search_wait_after_iteration: 30s
+    ball_search_interval: 250ms
+
+# virtual_platform_start_active_switches:
+#     - s_outhole
+
+machine:
+  balls_installed: 1
+
+game:
+  balls_per_game: 3
+  max_players: 4
+
+
+
