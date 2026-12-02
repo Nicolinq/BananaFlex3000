@@ -49,12 +49,6 @@ event_player:
   carousel_item_selected{item=="conveyor_game"}:
     - start_conveyor_game_mission
 
-  # Only eject the ball from bd_lock when ml_classic_mb_lock is NOT enabled.
-  # If ml_classic_mb_lock is active, the ball stays in bd_lock and is counted
-  # as a locked ball for the classic multiball — do NOT eject it.
-  # if video mode => keep it
-  carousel_item_selected{not device.multiball_locks.ml_classic_mb_lock.enabled and device.achievements.conveyor_game.state != 'started'}:
-    - eject_bd_lock|1s
 
 show_player:
   mode_mission_manager_will_stop:

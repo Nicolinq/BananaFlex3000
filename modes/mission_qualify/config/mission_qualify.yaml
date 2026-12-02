@@ -23,7 +23,7 @@ mode:
 event_player:
   # Qualification: spinner_stack_complete when no mission running,
   # no multiball active, and at least one mission not yet completed
-  spinner_stack_complete{current_player.pv_missions_qualified==0 and current_player.pv_mission_running==0 and current_player.pv_multiball_active==0 and (device.achievements.maintenance_mission.state != 'completed' or device.achievements.shipping_mission.state != 'completed')}:
+  spinner_stack_complete{current_player.pv_missions_qualified==0 and current_player.pv_mission_running==0 and current_player.pv_multiball_active==0 and (device.achievements.maintenance_mission.state != 'completed' or device.achievements.shipping_mission.state != 'completed' or device.achievements.conveyor_game.state != 'completed')}:
     - mission_select_qualify
     - enable_lock_diverter
     - enable_top_left_gate_diverter
@@ -48,13 +48,15 @@ event_player:
     - disable_top_left_gate_diverter
     - stop_mode_mission_manager
 
-  # Multiball ended: re-enable diverters if still qualified
+  # Multiball ended: re-enable diverters and ball_hold if still qualified
   "multiball_mb_classic_multiball_ended{current_player.pv_missions_qualified==1 and current_player.pv_mission_running==0}":
     - enable_lock_diverter
     - enable_top_left_gate_diverter
+    - mission_select_qualify_resume
   "multiball_mb_hyperloop_ended{current_player.pv_missions_qualified==1 and current_player.pv_mission_running==0}":
     - enable_lock_diverter
     - enable_top_left_gate_diverter
+    - mission_select_qualify_resume
 
 variable_player:
   # Multiball state tracking
@@ -97,6 +99,14 @@ variable_player:
       int: 1
       action: set
 
+  start_conveyor_game_mission:
+    pv_missions_qualified:
+      int: 0
+      action: set
+    pv_mission_running:
+      int: 1
+      action: set
+
   maintenance_mission_completed:
     pv_mission_running:
       int: 0
@@ -113,6 +123,16 @@ variable_player:
       action: set
 
   shipping_mission_timeout:
+    pv_mission_running:
+      int: 0
+      action: set
+
+  conveyor_game_mission_completed:
+    pv_mission_running:
+      int: 0
+      action: set
+
+  conveyor_game_mission_failed:
     pv_mission_running:
       int: 0
       action: set
@@ -142,6 +162,10 @@ show_player:
       action: stop
 
   start_shipping_mission:
+    sh_led_flash:
+      action: stop
+
+  start_conveyor_game_mission:
     sh_led_flash:
       action: stop
 

@@ -22,7 +22,9 @@ achievements:
   conveyor_game:
     enable_events: start_conveyor_game_mission
     start_events: start_conveyor_game_mission
+    stop_events: conveyor_game_mission_failed
     complete_events: conveyor_game_mission_completed
+    disable_events: conveyor_game_mission_failed
     restart_after_stop_possible: false
     #reset_events: conveyor_game_mission_failed
 
@@ -288,7 +290,7 @@ event_player:
   start_conveyor_game_mission:
     - disableAutofire
     - conveyor_game_mission_started
-  # Re-enable flippers when video mode finishes
+  # Re-enable flippers when video mode finishes (bd_lock release is handled in config.yaml)
   conveyor_game_mission_completed:
     - enableAutofire
   conveyor_game_mission_failed:
@@ -357,9 +359,6 @@ event_player:
 
   show_cb_lose_stopped:
     - stop_mode_conveyor_game
-
-  mode_conveyor_game_stopping:
-    - eject_lock_convoyeur|1s
 
 
 # 4. Timers
