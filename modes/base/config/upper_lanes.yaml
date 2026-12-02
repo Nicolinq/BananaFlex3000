@@ -17,8 +17,8 @@ shot_groups:
     shots: shot_upper_left_lane,shot_upper_right_lane
     reset_events: 
       upper_lanes_shots_done: 2s
-    rotate_left_events: s_left_flipper_active
-    rotate_right_events: s_right_flipper_active
+    rotate_left_events: s_flipper_left_button_active
+    rotate_right_events: s_flipper_right_button_active
 
 shot_profiles:
   sp_upper_lanes_profile_hit:
