@@ -13,7 +13,7 @@ coils:
         #allow_enable: true
         #default_hold_power: 0.08
         max_hold_power: 0.08
-        default_pulse_power: 0.7
+        default_pulse_power: 0.9
         default_pulse_ms: 35
     c_flipper_right_main:
         label: "FLIPPER DROIT"
@@ -21,7 +21,7 @@ coils:
         #allow_enable: true
         #default_hold_power: 0.08
         max_hold_power: 0.08
-        default_pulse_power: 0.7
+        default_pulse_power: 0.9
         default_pulse_ms: 35
     c_bumper:
         label: "BUMPER"
@@ -165,12 +165,16 @@ switches:
 #       number: 0-0-2
    s_ball_trough_1:
       number: 0-0-8    
+      type: NC
    s_ball_trough_2:
       number: 0-0-9   
+      type: NC
    s_ball_trough_3:
       number: 0-0-10   
+      type: NC
    s_ball_trough_jam:
       number: 0-0-11   
+      type: NC
    s_bumper:
       number: 0-0-16 
    s_lock_1:
