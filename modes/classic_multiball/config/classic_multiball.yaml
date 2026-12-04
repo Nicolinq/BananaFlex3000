@@ -3,7 +3,7 @@
 mode:
   start_events: start_mode_classic_multiball
   stop_events: ball_will_end
-  priority: 3000
+  priority: 200
 
 # =====================================================================
 # CLASSIC MULTIBALL — lock 3 balls to start

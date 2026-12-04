@@ -5,6 +5,7 @@ config:
 - orbits.yaml
 - ramp.yaml
 - achievements.yaml
+- lock_hold_strategy.yaml
 
 mode:
   start_events: ball_started

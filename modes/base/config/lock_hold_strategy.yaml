@@ -1,0 +1,64 @@
+#config_version=6
+
+# =====================================================================
+# BD_LOCK BALL HOLD & RELEASE LOGIC (single source of truth)
+#
+# bd_lock holds a ball when:
+#   - Mission selection is qualified / in progress (bh_mission_select)
+#   - Conveyor game is in progress (bh_mission_select stays held until win/fail)
+#   - Banana bend is ready (bh_bend_ready)
+#   - Classic multiball lock is enabled (ml_classic_mb_lock, priority 3000,
+#     claims the ball before ball_holds so locked balls stay locked)
+#
+# bd_lock unlocks / ejects a ball when:
+#   - Mission selection finishes (1s after carousel_item_selected,
+#     unless conveyor_game was selected or ml_classic_mb_lock claimed it)
+#   - Conveyor game ends (1s after completed or failed)
+#   - Banana bend completes (1s after bend_bananas_completed)
+#   - Multiball starts (mb_classic_multiball / mb_hyperloop)
+#   - An unexpected/unattended ball enters bd_lock (MPF auto-eject)
+# =====================================================================
+
+event_player:
+  # End of mission selection: release after 1s unless conveyor_game starts
+  carousel_item_selected{carousel == "mission_manager" and item != "conveyor_game"}:
+    - bh_mission_select_release|1s
+    - bh_mission_select_disable|1100ms
+    - enable_logic_after_lock
+
+  # End of conveyor_game (completed or failed): release after 1s
+  conveyor_game_mission_completed:
+    - bh_mission_select_release|1s
+    - bh_mission_select_disable|1100ms
+    - enable_logic_after_lock
+
+  conveyor_game_mission_failed:
+    - bh_mission_select_release|1s
+    - bh_mission_select_disable|1100ms
+    - enable_logic_after_lock
+
+  # Multiball starting: release any held ball immediately and disable hold
+  multiball_mb_classic_multiball_started:
+    - bh_mission_select_release
+    - bh_mission_select_disable|50ms
+
+  hyperloop_multiball_start:
+    - bh_mission_select_release
+    - bh_mission_select_disable|50ms
+
+  # Banana bend completed: release after 1s
+  bend_bananas_completed:
+    - bh_bend_ready_release|1s
+    - bh_bend_ready_disable|1100ms
+  
+
+# Lock and select mission conflict
+queue_relay_player:
+  # wait for the selection of player before continue with locks
+   balldevice_bd_trough_ball_eject_attempt{current_player.pv_mission_being_choosen>0}:
+     post: fake
+     wait_for: enable_logic_after_lock
+
+   balldevice_bd_lock_ball_eject_attempt{current_player.pv_mission_being_choosen>0}:
+     post: fake
+     wait_for: enable_logic_after_lock

@@ -64,30 +64,15 @@ ball_devices:
 
 
 # =====================================================================
-# BD_LOCK BALL HOLD & RELEASE LOGIC (single source of truth)
-#
-# bd_lock holds a ball when:
-#   - Mission selection is qualified / in progress (bh_bd_lock)
-#   - Conveyor game is in progress (bh_bd_lock stays held until win/fail)
-#   - Banana bend is ready (bh_bend_ready)
-#   - Classic multiball lock is enabled (ml_classic_mb_lock, priority 3000,
-#     claims the ball before ball_holds so locked balls stay locked)
-#
-# bd_lock unlocks / ejects a ball when:
-#   - Mission selection finishes (1s after carousel_item_selected,
-#     unless conveyor_game was selected or ml_classic_mb_lock claimed it)
-#   - Conveyor game ends (1s after completed or failed)
-#   - Banana bend completes (1s after bend_bananas_completed)
-#   - Multiball starts (mb_classic_multiball / mb_hyperloop)
-#   - An unexpected/unattended ball enters bd_lock (MPF auto-eject)
+# ball holds to manage missions and banana Bends
 # =====================================================================
 ball_holds:
-  bh_bd_lock:
+  bh_mission_select:
     balls_to_hold: 1
     hold_devices: bd_lock
     enable_events: mission_select_qualify, mission_select_qualify_resume, start_conveyor_game_mission
-    release_all_events: bh_bd_lock_release
-    disable_events: bh_bd_lock_disable, ball_will_end, all_missions_completed
+    release_all_events: bh_mission_select_release
+    disable_events: bh_mission_select_disable, ball_will_end, all_missions_completed
 
   bh_bend_ready:
     balls_to_hold: 1
@@ -96,32 +81,7 @@ ball_holds:
     release_all_events: bh_bend_ready_release
     disable_events: bh_bend_ready_disable, ball_will_end
 
-event_player:
-  # End of mission selection: release after 1s unless conveyor_game starts
-  carousel_item_selected{carousel == "mission_manager" and item != "conveyor_game"}:
-    - bh_bd_lock_release|1s
-    - bh_bd_lock_disable|1100ms
 
-  # End of conveyor_game (completed or failed): release after 1s
-  conveyor_game_mission_completed:
-    - bh_bd_lock_release|1s
-    - bh_bd_lock_disable|1100ms
-  conveyor_game_mission_failed:
-    - bh_bd_lock_release|1s
-    - bh_bd_lock_disable|1100ms
-
-  # Multiball starting: release any held ball immediately and disable hold
-  multiball_mb_classic_multiball_started:
-    - bh_bd_lock_release
-    - bh_bd_lock_disable|50ms
-  hyperloop_multiball_start:
-    - bh_bd_lock_release
-    - bh_bd_lock_disable|50ms
-
-  # Banana bend completed: release after 1s
-  bend_bananas_completed:
-    - bh_bend_ready_release|1s
-    - bh_bend_ready_disable|1100ms
 
 
 playfields:
