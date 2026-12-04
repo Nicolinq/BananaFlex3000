@@ -258,6 +258,11 @@ shots:
       leds: l_belt_b_50
     profile: sp_banana_load_profile_hit
     hit_events: advance_load_50
+  shot_l_unbended_51:
+    show_tokens:
+      leds: l_belt_b_51
+    profile: sp_banana_load_profile_hit
+    hit_events: advance_load_51
   shot_l_load_start:
     show_tokens:
       leds: l_load_state
@@ -314,6 +319,145 @@ shots:
   shot_fake5_set:
     show_tokens:
       leds: l_not_used_1
+  shot_fake6_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake7_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake8_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake9_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake10_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake11_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake12_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake13_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake14_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake15_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake16_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake17_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake18_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake19_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake20_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake21_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake22_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake23_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake24_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake25_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake26_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake27_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake28_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake29_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake30_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake31_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake32_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake33_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake34_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake35_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake36_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake37_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake38_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake39_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake40_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake41_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake42_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake43_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake44_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake45_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake46_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake47_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake48_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake49_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake50_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake51_set:
+    show_tokens:
+      leds: l_not_used_1
+
 
 
 shot_groups:
@@ -328,15 +472,21 @@ shot_groups:
            shot_l_unbended_33,shot_l_unbended_34,shot_l_unbended_35,shot_l_unbended_36,shot_l_unbended_37,
            shot_l_unbended_38,shot_l_unbended_39,shot_l_unbended_40,shot_l_unbended_41,shot_l_unbended_42,
            shot_l_unbended_43,shot_l_unbended_44,shot_l_unbended_45,shot_l_unbended_46,shot_l_unbended_47,
-           shot_l_unbended_48,shot_l_unbended_49,shot_l_unbended_50
+           shot_l_unbended_48,shot_l_unbended_49,shot_l_unbended_50, shot_l_unbended_51
     rotate_right_events: bc_rotate_right
     rotate_left_events: bc_rotate_left
     reset_events: reset_banana_belt
   # Targets sets
   sg_banana_set_group:
     shots: shot_bank4_1_set, shot_bank4_2_set, shot_bank4_3_set, shot_bank4_4_set, 
-           shot_fake1_set, shot_fake2_set, shot_fake3_set, shot_fake4_set,
-           shot_bank3_1_set, shot_bank3_2_set, shot_bank3_3_set
+           shot_fake5_set, shot_fake6_set, shot_fake7_set, shot_fake8_set,
+           shot_bank3_1_set, shot_bank3_2_set, shot_bank3_3_set, shot_fake12_set,
+           shot_fake13_set, shot_fake14_set, shot_fake15_set, shot_fake16_set, shot_fake17_set, shot_fake18_set, shot_fake19_set,
+           shot_fake20_set, shot_fake21_set, shot_fake22_set, shot_fake23_set, shot_fake24_set, shot_fake25_set, shot_fake26_set,
+           shot_fake27_set, shot_fake28_set, shot_fake29_set, shot_fake30_set, shot_fake31_set, shot_fake32_set, shot_fake33_set,
+           shot_fake34_set, shot_fake35_set, shot_fake36_set, shot_fake37_set,shot_fake38_set, shot_fake39_set, shot_fake40_set,
+           shot_fake41_set, shot_fake42_set, shot_fake43_set, shot_fake44_set, shot_fake45_set, shot_fake46_set, shot_fake47_set,
+           shot_fake48_set, shot_fake49_set, shot_fake50_set, shot_fake51_set
     rotate_right_events: bc_rotate_right
     rotate_left_events: bc_rotate_left
     reset_events: reset_banana_belt

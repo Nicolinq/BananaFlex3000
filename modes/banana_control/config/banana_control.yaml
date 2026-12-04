@@ -110,22 +110,22 @@ shots:
     hit_events: advance_control_20
   shot_l_banana_control_21:
     show_tokens:
-      leds: l_belt_b_21
+      leds: l_belt_b_21, l_bank4_1_round
     profile: sp_banana_control_profile
     hit_events: advance_control_21
   shot_l_banana_control_22:
     show_tokens:
-      leds: l_belt_b_22
+      leds: l_belt_b_22, l_bank4_2_round
     profile: sp_banana_control_profile   
     hit_events: advance_control_22
   shot_l_banana_control_23:
     show_tokens:
-      leds: l_belt_b_23
+      leds: l_belt_b_23, l_bank4_3_round
     profile: sp_banana_control_profile
     hit_events: advance_control_23   
   shot_l_banana_control_24:
     show_tokens:
-      leds: l_belt_b_24
+      leds: l_belt_b_24, l_bank4_4_round
     profile: sp_banana_control_profile
     hit_events: advance_control_24   
   shot_l_banana_control_25:
@@ -150,17 +150,17 @@ shots:
     hit_events: advance_control_28   
   shot_l_banana_control_29:
     show_tokens:
-      leds: l_belt_b_29
+      leds: l_belt_b_29, l_bank3_1_round
     profile: sp_banana_control_profile
     hit_events: advance_control_29   
   shot_l_banana_control_30:
     show_tokens:
-      leds: l_belt_b_30
+      leds: l_belt_b_30, l_bank3_2_round
     profile: sp_banana_control_profile
     hit_events: advance_control_30     
   shot_l_banana_control_31:
     show_tokens:
-      leds: l_belt_b_31
+      leds: l_belt_b_31, l_bank3_3_round
     profile: sp_banana_control_profile
     hit_events: advance_control_31
   shot_l_banana_control_32:
