@@ -110,22 +110,22 @@ shots:
     hit_events: advance_load_20
   shot_l_unbended_21:
     show_tokens:
-      leds: l_belt_b_21, l_bank4_1_round
+      leds: l_belt_b_21
     profile: sp_banana_load_profile_hit
     hit_events: advance_load_21
   shot_l_unbended_22:
     show_tokens:
-      leds: l_belt_b_22, l_bank4_2_round
+      leds: l_belt_b_22
     profile: sp_banana_load_profile_hit
     hit_events: advance_load_22
   shot_l_unbended_23:
     show_tokens:
-      leds: l_belt_b_23, l_bank4_3_round
+      leds: l_belt_b_23
     profile: sp_banana_load_profile_hit
     hit_events: advance_load_23
   shot_l_unbended_24:
     show_tokens:
-      leds: l_belt_b_24, l_bank4_4_round
+      leds: l_belt_b_24
     profile: sp_banana_load_profile_hit
     hit_events: advance_load_24
   shot_l_unbended_25:
@@ -150,17 +150,17 @@ shots:
     hit_events: advance_load_28
   shot_l_unbended_29:
     show_tokens:
-      leds: l_belt_b_29, l_bank3_1_round
+      leds: l_belt_b_29
     profile: sp_banana_load_profile_hit
     hit_events: advance_load_29
   shot_l_unbended_30:
     show_tokens:
-      leds: l_belt_b_30,l_bank3_2_round
+      leds: l_belt_b_30
     profile: sp_banana_load_profile_hit
     hit_events: advance_load_30
   shot_l_unbended_31:
     show_tokens:
-      leds: l_belt_b_31, l_bank3_3_round
+      leds: l_belt_b_31
     profile: sp_banana_load_profile_hit
     hit_events: advance_load_31
   shot_l_unbended_32:
@@ -263,6 +263,58 @@ shots:
       leds: l_load_state
     profile: sp_banana_load_profile_on
     hit_events: mode_banana_load_started
+  shot_bank4_1_set:
+    show_tokens:
+      leds: l_bank4_1_round
+    profile: sp_banana_load_profile_set
+    hit_events: advance_load_21
+  shot_bank4_2_set:
+    show_tokens:
+      leds: l_bank4_2_round
+    profile: sp_banana_load_profile_set
+    hit_events: advance_load_22
+  shot_bank4_3_set:
+    show_tokens:
+      leds: l_bank4_3_round
+    profile: sp_banana_load_profile_set
+    hit_events: advance_load_23
+  shot_bank4_4_set:
+    show_tokens:
+      leds: l_bank4_4_round
+    profile: sp_banana_load_profile_set
+    hit_events: advance_load_24
+  shot_bank3_1_set:
+    show_tokens:
+      leds: l_bank3_1_round
+    profile: sp_banana_load_profile_set
+    hit_events: advance_load_29
+  shot_bank3_2_set:
+    show_tokens:
+      leds: l_bank3_2_round
+    profile: sp_banana_load_profile_set
+    hit_events: advance_load_30
+  shot_bank3_3_set:
+    show_tokens:
+      leds: l_bank3_3_round
+    profile: sp_banana_load_profile_set
+    hit_events: advance_load_31
+  #Let the spaces between bank sets
+  shot_fake1_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake2_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake3_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake4_set:
+    show_tokens:
+      leds: l_not_used_1
+  shot_fake5_set:
+    show_tokens:
+      leds: l_not_used_1
+
 
 shot_groups:
   sg_banana_load_group:
@@ -280,8 +332,28 @@ shot_groups:
     rotate_right_events: bc_rotate_right
     rotate_left_events: bc_rotate_left
     reset_events: reset_banana_belt
+  # Targets sets
+  sg_banana_set_group:
+    shots: shot_bank4_1_set, shot_bank4_2_set, shot_bank4_3_set, shot_bank4_4_set, 
+           shot_fake1_set, shot_fake2_set, shot_fake3_set, shot_fake4_set,
+           shot_bank3_1_set, shot_bank3_2_set, shot_bank3_3_set
+    rotate_right_events: bc_rotate_right
+    rotate_left_events: bc_rotate_left
+    reset_events: reset_banana_belt
 
 shot_profiles:
+  sp_banana_load_profile_set:
+    states:
+      - name: off
+        show: sh_led_flash
+        show_tokens:
+          color: tt_yellow
+      - name: on
+        show: sh_insert_on
+        show_tokens:
+          color: tt_yellow
+    loop: false
+    advance_on_hit: true
   sp_banana_load_profile_hit:
     states:
       - name: off
