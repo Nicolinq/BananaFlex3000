@@ -13,32 +13,32 @@ shots:
     switch: s_bank4_1
     profile: shot_sequence
     show_tokens:
-      leds: l_bank4_1_round
-      color: tt_yellow
+      leds: l_bank4_1_arrow
+      color: tt_green
   shot_bank4_2:
     advance_events: shot_bank4_1_lit_hit, shot_bank4_2_lit_hit
     reset_events: reset_shot_sequence, disable_shot_sequence
     switch: s_bank4_2
     profile: shot_sequence
     show_tokens:
-      leds: l_bank4_2_round
-      color: tt_yellow
+      leds: l_bank4_2_arrow
+      color: tt_green
   shot_bank4_3:
     advance_events: shot_bank4_2_lit_hit, shot_bank4_3_lit_hit
     reset_events: reset_shot_sequence, disable_shot_sequence
     switch: s_bank4_3
     profile: shot_sequence
     show_tokens:
-      leds: l_bank4_3_round
-      color: tt_yellow
+      leds: l_bank4_3_arrow
+      color: tt_green
   shot_bank4_4:
     advance_events: shot_bank4_3_lit_hit, shot_bank4_4_lit_hit
     reset_events: reset_shot_sequence, disable_shot_sequence
     switch: s_bank4_4
     profile: shot_sequence
     show_tokens:
-      leds: l_bank4_4_round
-      color: tt_yellow
+      leds: l_bank4_4_arrow
+      color: tt_green
 
 shot_profiles:
   shot_sequence:
